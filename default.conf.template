@@ -4,10 +4,10 @@ map $http_upgrade $connection_upgrade {
 }
 
 server {
-    listen ${PORT};
+    listen 8080;
 
-    location / {
-        proxy_pass http://5.199.139.44:4444;
+    location /guf {
+        proxy_pass http://45.144.51.101:4446;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -16,7 +16,7 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection $connection_upgrade;
 
-        # WS + xhttp (stream-up / packet-up): no buffering, no body limit
+        # XHTTP / WS: no buffering, no body limit
         proxy_buffering off;
         proxy_request_buffering off;
         proxy_cache off;
@@ -29,5 +29,7 @@ server {
         add_header X-Accel-Buffering no;
     }
 
-    location / { return 404; }
+    location / {
+        return 404;
+    }
 }
